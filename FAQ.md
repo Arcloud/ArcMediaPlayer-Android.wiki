@@ -4,15 +4,17 @@
 
 #### 2.如何设置连接超时，连接失败自动重连和接收数据超时？
 解答：超时设置开发者不设置播放器内部也会有自己的默认值，如果开发者想自己更改默认设置，则可以参考如下示例代码进行设置，接口要求的时间单位为毫秒(ms):
-`int mConnectTimeout = 5;`
-`int mReceiveTimeout = 10;`
-`int mReconnectCount = 2;`
-`//网络连接超时时间设置`
-`mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_CONNECT_TIMEOUT, mConnectTimeout * 1000);`
-`//网络数据接收超时时间设置`
-`mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_RECEIVE_TIMEOUT, mReceiveTimeout * 1000);`
-`//网络连接失败自动重连次数设置`
-`mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_RECONNECT_COUNT, mReconnectCount);`
+```
+int mConnectTimeout = 5;
+int mReceiveTimeout = 10;
+int mReconnectCount = 2;
+//网络连接超时时间设置
+mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_CONNECT_TIMEOUT, mConnectTimeout * 1000);
+//网络数据接收超时时间设置
+mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_RECEIVE_TIMEOUT, mReceiveTimeout * 1000);
+//网络连接失败自动重连次数设置
+mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_RECONNECT_COUNT, mReconnectCount);
+```
 #### 3.如何播放当虹云加密视频？
 解答：当虹云加密视频的播放 App 需要做两件事：
 * 按照当虹云提供的方式获取 customer id 和 content id；
