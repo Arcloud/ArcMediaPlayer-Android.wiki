@@ -34,6 +34,7 @@ mMediaPlayer.setUserInfo(MEDIAFILE.DRM_CONTENT_ID,contentidString);
 
 #### 5.画面被拉伸怎么调整？
 分析：画面被拉升通常是由于设置的 surface 显示宽高比与视频源的实际显示宽高比不一致造成的，可以在 APP 层对显示宽高比进行正确的计算并设置给 surfaceView来解决此问题 ；
+
 解决方法：当 SDK内部获取到真实 videoInfo 之后会通过 onVideoSizeChanged 事件将真实宽高 告诉 app,收到该消息后，app 层继续从 SDK 内部去获取 aspec-ratio，然后使用屏幕宽高， video 宽高和 aspec-ratio 这些参数来计算真正的显示宽高并设置给 surfaceView,具体的计算方法请参见 SDK 的 sampleCode 的onVideoSizeChanged 函数.
 
 #### 6.设置 surface  时收到 Invalid Surface detected  错误是什么原因？
@@ -47,7 +48,9 @@ mMediaPlayer.setUserInfo(MEDIAFILE.DRM_CONTENT_ID,contentidString);
 #### 8.在 Android5.0  以上 64  位设备出现无法播放问题
 分析：通常是由于用户的 app 打包时配置了 arm64-v8a 的库文件，而我们的库是不支持 arm64 优化的，暂时没有什么优化的意义。这样如果设置了 arm64-v8a 文件夹，那么 apk安装时就会默认只安装 arm64-v8a 目录下的库，丢掉其它的库，所以就导致我们的库没有被安装到设备中，从而导致播
 放时无法加载需要的库(即库找不到)；
-解决办法：建议 app 不要使用 arm64-v8a 目录来存放库，直接使用 armeabi 即可。
+
+解决的办法是建议app不要使用arm64-v8a目录来存放库，直接使用armeabi即可
+
 
 #### 9.new ArcMediaPlayer()时出现Can't create handler inside thread that has not called Looper.prepare()
 分析：原因是在ArcMediaPlayer中使用到了Handler, 调用handler的方法前必须执行Looper.prepare()才能正确的使用Handler处理消息。Looper用于封装了android线程中的消息循环，默认情况下一个线程是不存在消息循环（message loop）的，需要调用Looper.prepare()来给线程创建一个消息循环，调用Looper.loop()来使消息循环起作用。那么为什么我们在activity中可以直接使用handler呢，因为activity的主线程是自己会去创建Looper消息队列的，所以在Activity中新建Handler时，不需要先调用Looper.prepare()，综上所述如果要在用户自定义的线程中使用handler，那么就必须在创建线程时手动创建Looper。也可以使用Looper.getMainLooper()直接使用主线程的Looper，但是这样会对主线程的运行有一定的影响。
