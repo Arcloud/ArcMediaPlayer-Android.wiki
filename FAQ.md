@@ -34,4 +34,14 @@
 放时无法加载需要的库(即库找不到)；
 解决办法：建议 app 不要使用 arm64-v8a 目录来存放库，直接使用 armeabi 即可。
 
+#### 9.new ArcMediaPlayer()时出现Can't create handler inside thread that has not called Looper.prepare()
+分析：原因是在ArcMediaPlayer中使用到了Handler, 调用handler的方法前必须执行Looper.prepare()才能正确的使用Handler处理消息。Looper用于封装了android线程中的消息循环，默认情况下一个线程是不存在消息循环（message loop）的，需要调用Looper.prepare()来给线程创建一个消息循环，调用Looper.loop()来使消息循环起作用。那么为什么我们在activity中可以直接使用handler呢，因为activity的主线程是自己会去创建Looper消息队列的，所以在Activity中新建Handler时，不需要先调用Looper.prepare()，综上所述如果要在用户自定义的线程中使用handler，那么就必须在创建线程时手动创建Looper。也可以使用Looper.getMainLooper()直接使用主线程的Looper，但是这样会对主线程的运行有一定的影响。
+
+#### 10.出现java.lang.UnstatisfiedLinkError错误如何定位
+分析： java.lang.UnstatisfiedLinkError错误的原因是App调用某个JNI接口来调用native的功能，但是这个JNI接口不存在。不存在的原因通常是如下几种之一：
+* 含有该接口的so库没有被加载，一般通过java的System.loadLibrary函数进行加载；
+* 含有该接口的so库加载失败，可以通过java.lang.UnstatisfiedLinkError类型的exception的如下接口 ex.getMessage()来获取失败的具体原因，可能是该so库并没有编译到apk中；
+* 含有该接口的so库有更新，且更新后接口定义有变化导致按照原来的接口调用失败。
+
+
 
