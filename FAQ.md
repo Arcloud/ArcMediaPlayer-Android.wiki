@@ -20,7 +20,12 @@ mMediaPlayer.setConfig(ArcMediaPlayer.CONFIG_NETWORK_RECONNECT_COUNT, mReconnect
 * 按照当虹云提供的方式获取 customer id 和 content id；
 * 将得到的 customer id 和 content id 设置给播放器，设置必须在 mMediaPlayer.prepareAsync()函数
 被调用之前进行，设置示例代码如下：
-
+```
+String customidString = "xxxxxx";
+String contentidString = ""xxxxxxsssxxxxxx;
+mMediaPlayer.setUserInfo(MEDIAFILE.DRM_CUSTOM_ID,customidString);
+mMediaPlayer.setUserInfo(MEDIAFILE.DRM_CONTENT_ID,contentidString);
+```
 #### 4.横竖屏切换画面显示区域不对如何调整？
 分析：Android 横竖屏切换的屏幕调整是由 app 层直接进行，设置的步骤如下：
 * 在 AndroidManifest.xml 中配置 android:configChanges="orientation|keyboardHidden|screenSize"属性，这样横竖屏切换时才不会销毁 Activity;
