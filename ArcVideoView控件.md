@@ -1,5 +1,7 @@
 #### ArcVideoView控件是当虹云Android平台的视频播放控件,继承于Android TextureView,接口功能和Android原始的VideoView保持高度一致。对播放控件接口操作详细逻辑可参考[samplecode]()中的MainActivity.java，该samplecode是一个完整的简单播放应用，除了调用ArcVideoView的播放接口实现播放逻辑之外，还牵涉到一些错误处理，界面元素状态转换和控制，Activity的消息监听和处理，控件和屏幕点击事件处理，整个测试程序是按照一个简单但功能完整的普通播放器逻辑来实现的。
-#### ArcVideoView的主要调用接口和时序如下：  
+#### 1.依赖库多添加一个ArcVideoView.jar
+![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/ArcVideoViewlibs.jpg)
+#### 2.ArcVideoView的主要调用接口和时序如下：  
 ![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/ArcVideoView.jpg)
 1. 在layout中加入ArcVideoView控件。例如，
 ```
