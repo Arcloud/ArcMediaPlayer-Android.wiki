@@ -28,7 +28,8 @@
 
 2.2 从SDK中拷贝ArcMediaPlayer.jar和所有so动态库文件到开发工程中,jar包拷贝到libs目录下，so拷贝到armeabi目录下。so动态库支持armv7优化以及armx64架构。
 
-特别注意，libs目录下只需要一个armeabi目录，不能够存在armeabi-v7或者arm64-v8a等任何其他目录,否则会导致加载so失败，无法播放。
+特别注意，libs目录下只需要一个armeabi目录，不能够存在armeabi-v7或者arm64-v8a等任何其他目录,否则会导致加载so失败，无法播放。  
+
 ![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/libs.jpg)
 
 
