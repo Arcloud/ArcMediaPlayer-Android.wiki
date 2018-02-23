@@ -2,7 +2,7 @@
 #### 1.平台支持
 * Android 4.2及以上版本
 * 支持OpenGL ES 2.0及兼容API的设备  
-#### 2.依赖库多添加一个**ArcVRKit.jar**
+#### 2.依赖库多添加一个ArcVRKit.jar
 ![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/VRKitlibs.jpg)
 #### 3.代码集成
 * 准备工作
