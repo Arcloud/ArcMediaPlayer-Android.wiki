@@ -26,9 +26,8 @@
 ## 2.快速集成
 2.1 首先需要开发者或公司在当虹云后台进行注册账号，然后按照指定的方式获取AccessKey/Secret；
 
-2.2 从SDK中拷贝ArcMediaPlayer.jar和所有so动态库文件到开发工程中,jar包拷贝到libs目录下，so拷贝到armeabi目录下。so动态库支持armv7优化以及armx64架构。
-
-特别注意，libs目录下只需要一个armeabi目录，不能够存在armeabi-v7或者arm64-v8a等任何其他目录,否则会导致加载so失败，无法播放。  
+2.2 从SDK中拷贝ArcMediaPlayer.jar和所有so动态库文件到开发工程中,jar包拷贝到libs目录下，so拷贝到armeabi目录下。so动态库支持armv7优化以及armx64、x86架构，因此armeabi-v7或者arm64-v8a等之后增加APK的大小，并没有任何好处。  
+我们**强烈建议在APK中只保留一份so库即armeabi**，即如下图  
 
 ![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/libs.jpg)
 
