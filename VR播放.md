@@ -6,7 +6,8 @@
 ![](https://raw.githubusercontent.com/garywang1985/MyMediaPlayer/master/image/VRKitlibs.jpg)
 #### 3.代码集成
 * 准备工作
-so库的架构: SDK自带的播放器可以覆盖对armeabi和armeabi-v7a的原生支持, 并且通过芯片级的兼容来支持arm64-v8a和x86, 因此我们强烈建议在APK中只保留一份so库即armeabi修改Apk权限: 在AndroidManifest.xml中添加以下权限
+so库的架构: SDK自带的播放器可以覆盖对armeabi和armeabi-v7a的原生支持, 并且通过芯片级的兼容来支持arm64-v8a和x86, 因此我们**强烈建议在APK中只保留一份so库即armeabi**,  
+修改Apk权限， 在AndroidManifest.xml中添加以下权限
 ```
 <uses-feature android:glEsVersion="0x00020000" android:required="true" />
 <uses-feature android:name="android.hardware.touchscreen.multitouch" />
